@@ -1,63 +1,36 @@
--- Options are automatically loaded before lazy.nvim startup
--- Default options that are always set: https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/config/options.lua
--- Add any additional options here
+-- Loaded before lazy.nvim startup. LazyVim defaults are already sensible.
 
-vim.g.mapleader = " "
+-- Language servers
+vim.g.lazyvim_python_lsp = "basedpyright"
+vim.g.lazyvim_python_ruff = "ruff"
+vim.g.lazyvim_ts_lsp = "vtsls" -- "tsc" is the faster TypeScript 7 server
 
-vim.opt.encoding = "utf-8"
-vim.opt.fileencoding = "utf-8"
+-- Completion via blink.cmp, picker via snacks
+vim.g.lazyvim_picker = "snacks"
 
-vim.opt.number = true
+-- Only run Prettier in projects that have a Prettier config
+vim.g.lazyvim_prettier_needs_config = true
+
+-- Project root: LSP workspace first, then repo/module markers (good for monorepos)
+vim.g.root_spec = { "lsp", { ".git", "go.work", "Cargo.toml", "pyproject.toml", "package.json" }, "cwd" }
+
+vim.opt.relativenumber = true
+vim.opt.scrolloff = 8
+
+-- Carried over from your old config
 vim.opt.relativenumber = false
-
-vim.opt.title = true
-vim.opt.autoindent = true
-vim.opt.smartindent = true
-vim.opt.hlsearch = true
-vim.opt.backup = false
-vim.opt.showcmd = true
-vim.opt.cmdheight = 1
-vim.opt.laststatus = 3
-vim.opt.expandtab = true
 vim.opt.scrolloff = 10
-vim.opt.shell = "fish"
-vim.opt.backupskip = { "/tmp/*", "/private/tmp/*" }
-vim.opt.inccommand = "split"
-vim.opt.ignorecase = true -- Case insensitive searching UNLESS /C or capital in search
-vim.opt.smarttab = true
-vim.opt.breakindent = true
-vim.opt.shiftwidth = 2
-vim.opt.tabstop = 2
-vim.opt.wrap = false -- No Wrap lines
-vim.opt.backspace = { "start", "eol", "indent" }
-vim.opt.path:append({ "**" }) -- Finding files - Search down into subfolders
-vim.opt.wildignore:append({ "*/node_modules/*" })
-vim.opt.splitbelow = true -- Put new windows below current
-vim.opt.splitright = true -- Put new windows right of current
-vim.opt.splitkeep = "cursor"
+vim.opt.wrap = false
 vim.opt.mouse = ""
-
--- Undercurl
-vim.cmd([[let &t_Cs = "\e[4:3m"]])
-vim.cmd([[let &t_Ce = "\e[4:0m"]])
-
--- Add asterisks in block comments
+vim.opt.title = true
+vim.opt.inccommand = "split"
+vim.opt.splitkeep = "cursor"
 vim.opt.formatoptions:append({ "r" })
-
-vim.cmd([[au BufNewFile,BufRead *.astro setf astro]])
-vim.cmd([[au BufNewFile,BufRead Podfile setf ruby]])
-
-if vim.fn.has("nvim-0.8") == 1 then
-  vim.opt.cmdheight = 0
+if vim.fn.executable("fish") == 1 then
+  vim.opt.shell = "fish"
 end
 
--- File types
-vim.filetype.add({
-  extension = {
-    mdx = "mdx",
-  },
-})
+-- Keep Copilot as inline ghost text so <C-l> / <M-l> work
+vim.g.ai_cmp = false
 
-vim.g.lazyvim_prettier_needs_config = true
-vim.g.lazyvim_picker = "telescope"
-vim.g.lazyvim_cmp = "blink.cmp"
+vim.filetype.add({ extension = { mdx = "mdx" }, filename = { Podfile = "ruby" } })
