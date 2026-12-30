@@ -1,0 +1,45 @@
+# zsh config. Secrets and machine-only settings go in ~/.zshrc.local
+
+typeset -U path
+path=("$HOME/.dotnet" "$HOME/.dotnet/tools" "$HOME/.cargo/bin" "$HOME/.jbang/bin" $path)
+
+export EDITOR=nvim VISUAL=nvim
+export DOTNET_CLI_UI_LANGUAGE=en
+
+# --- History ---
+HISTFILE="$HOME/.zhistory"
+HISTSIZE=50000
+SAVEHIST=50000
+setopt SHARE_HISTORY HIST_EXPIRE_DUPS_FIRST HIST_IGNORE_DUPS HIST_IGNORE_SPACE
+
+# --- Oh My Zsh (the prompt comes from Starship) ---
+export ZSH="$HOME/.oh-my-zsh"
+ZSH_THEME=""
+# fzf-tab (Tab opens an fzf menu) must come before zsh-autosuggestions
+plugins=(git fzf-tab zsh-autosuggestions zsh-bat)
+[[ -s "$ZSH/oh-my-zsh.sh" ]] && source "$ZSH/oh-my-zsh.sh"
+
+# --- fzf (the real folder of this file, even through the ~/.zshrc link) ---
+source "${${(%):-%x}:A:h}/fzf.zsh"
+
+(( $+commands[starship] )) && eval "$(starship init zsh)"
+
+# --- Docker via Colima ---
+export DOCKER_HOST="unix://$HOME/.colima/default/docker.sock"
+export TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE=/var/run/docker.sock
+if [[ -S "$HOME/.colima/default/docker.sock" ]] && (( $+commands[colima] && $+commands[jq] )); then
+  export TESTCONTAINERS_HOST_OVERRIDE="$(colima ls -j | jq -r '.address')"
+fi
+
+# --- Aliases ---
+alias v=nvim vi=nvim vim=nvim
+alias python=/opt/homebrew/bin/python3.12
+alias j!=jbang
+# Single quotes: the container list is read when you run it, not at shell start
+alias dkill='docker stop $(docker ps -aq) && docker rm $(docker ps -aq)'
+
+[[ -r "$HOME/.zshrc.local" ]] && source "$HOME/.zshrc.local"
+
+# --- SDKMAN (keep last) ---
+export SDKMAN_DIR="$HOME/.sdkman"
+[[ -s "$SDKMAN_DIR/bin/sdkman-init.sh" ]] && source "$SDKMAN_DIR/bin/sdkman-init.sh"

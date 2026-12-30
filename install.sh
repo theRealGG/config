@@ -54,6 +54,8 @@ link nvim                    "$CONFIG/nvim"
 link ghostty                 "$CONFIG/ghostty"
 link zellij                  "$CONFIG/zellij"
 link starship.toml           "$CONFIG/starship.toml"
+link zsh/zshrc               "${ZDOTDIR:-$HOME}/.zshrc"
+link zsh/zshrc.local         "$HOME/.zshrc.local"
 # Single files, because ~/.claude also holds history and credentials
 link claude/CLAUDE.md        "$HOME/.claude/CLAUDE.md"
 link claude/settings.json    "$HOME/.claude/settings.json"

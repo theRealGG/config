@@ -8,28 +8,25 @@ My macOS terminal and editor setup.
 | `ghostty/` | Terminal | `~/.config/ghostty` |
 | `zellij/` | Terminal multiplexer | `~/.config/zellij` |
 | `starship.toml` | Shell prompt | `~/.config/starship.toml` |
+| `zsh/zshrc` | Shell | `~/.zshrc` |
+| `zsh/fzf.zsh` | fzf keys, colours, previews | sourced by `zshrc` |
 | `claude/` | Claude Code instructions, settings, keys | files in `~/.claude/` |
 
 ## Install
 
 ```bash
-brew install neovim zellij starship
-brew install --cask ghostty
-# Claude Code: see https://code.claude.com/docs
-./install.sh --dry-run   # preview
+./install-tools.sh       # Homebrew packages
+./install.sh --dry-run   # preview links
 ./install.sh
 ```
+
+Claude Code is installed separately: https://code.claude.com/docs
 
 The script can be run again at any time. Correct links are left alone. Anything else in the way is moved to `~/.config-backup/<timestamp>/`, never deleted.
 
 ## Shell
 
-For the Starship prompt and Neovim as editor in zsh, add to `~/.zshrc`:
-
-```bash
-eval "$(starship init zsh)"
-export EDITOR=nvim VISUAL=nvim
-```
+zsh with Oh My Zsh, Starship and fzf. Secrets and machine-only settings live in `zsh/zshrc.local`, which git ignores and `install.sh` links to `~/.zshrc.local`. It is not in the repo, so copy it over by hand on a new machine.
 
 ## Adding a config
 
